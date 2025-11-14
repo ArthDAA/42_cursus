@@ -6,7 +6,7 @@
 /*   By: arde-ass <arde-ass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/14 05:02:34 by arde-ass          #+#    #+#             */
-/*   Updated: 2025/11/14 05:02:35 by arde-ass         ###   ########.fr       */
+/*   Updated: 2025/11/14 14:33:02 by arde-ass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,17 +23,11 @@ size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 	dst_len = 0;
 	src_len = 0;
 	while (dst[dst_len] != '\0')
-	{
 		dst_len++;
-	}
 	while (src[src_len] != '\0')
-	{
 		src_len++;
-	}
 	if (dstsize <= dst_len)
-	{
 		return (dstsize + src_len);
-	}
 	j = dst_len;
 	while (j + 1 < dstsize && src[i] != '\0')
 	{
