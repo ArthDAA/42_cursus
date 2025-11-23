@@ -6,17 +6,17 @@
 /*   By: arde-ass <arde-ass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 10:51:54 by arde-ass          #+#    #+#             */
-/*   Updated: 2025/11/14 03:56:57 by arde-ass         ###   ########.fr       */
+/*   Updated: 2025/11/23 17:02:21 by arde-ass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_isalpha(int c)
+int	ft_isalnum(int c)
 {
-	if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
+	if ((ft_isalpha(c) != 0) || (ft_isdigit(c) != 0))
 	{
-		return (FT_ALPHA);
+		return (FT_ALNUM);
 	}
 	return (0);
 }
