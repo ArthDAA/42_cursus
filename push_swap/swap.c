@@ -1,39 +1,47 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   rev_rotate.c                                       :+:      :+:    :+:   */
+/*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ccolnat <ccolnat@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/14 04:42:30 by arde-ass          #+#    #+#             */
-/*   Updated: 2026/04/17 14:40:25 by ccolnat          ###   ########.fr       */
+/*   Created: 2026/03/14 04:38:01 by arde-ass          #+#    #+#             */
+/*   Updated: 2026/04/16 09:56:02 by ccolnat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	rev_rotate(t_stack **head)
+void	swap(t_stack **head)
 {
+	ssize_t	tmp_val;
+	ssize_t	tmp_idx;
+
 	if (!head || !*head || (*head)->next == *head)
 		return ;
-	*head = (*head)->prev;
+	tmp_val = (*head)->value;
+	tmp_idx = (*head)->index;
+	(*head)->value = (*head)->next->value;
+	(*head)->index = (*head)->next->index;
+	(*head)->next->value = tmp_val;
+	(*head)->next->index = tmp_idx;
 }
 
-void	rra(t_stack **a)
+void	sa(t_stack **a)
 {
-	rev_rotate(a);
-	write_instruct(9, 0);
+	swap(a);
+	write(1, "sa\n", 3);
 }
 
-void	rrb(t_stack **b)
+void	sb(t_stack **b)
 {
-	rev_rotate(b);
-	write_instruct(10, 0);
+	swap(b);
+	write(1, "sb\n", 3);
 }
 
-void	rrr(t_stack **a, t_stack **b)
+void	ss(t_stack **a, t_stack **b)
 {
-	rev_rotate(a);
-	rev_rotate(b);
-	write_instruct(11, 0);
+	swap(a);
+	swap(b);
+	write(1, "ss\n", 3);
 }

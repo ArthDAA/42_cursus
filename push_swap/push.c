@@ -6,7 +6,7 @@
 /*   By: ccolnat <ccolnat@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/14 04:40:19 by arde-ass          #+#    #+#             */
-/*   Updated: 2026/04/17 15:53:41 by ccolnat          ###   ########.fr       */
+/*   Updated: 2026/04/13 08:22:59 by ccolnat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,11 +51,11 @@ void	push(t_stack **dest, t_stack **src)
 void	pa(t_stack **a, t_stack **b)
 {
 	push(a, b);
-	write_instruct(4, 0);
+	write(1, "pa\n", 3);
 }
 
 void	pb(t_stack **a, t_stack **b)
 {
 	push(b, a);
-	write_instruct(5, 0);
+	write(1, "pb\n", 3);
 }
