@@ -1,0 +1,13 @@
+cat > .gitignore <<'EOF'
+__pycache__/
+*.pyc
+*.o
+*.a
+a.out
+node_modules/
+.venv/
+venv/
+.vscode/
+.DS_Store
+*Zone.Identifier
+EOF
